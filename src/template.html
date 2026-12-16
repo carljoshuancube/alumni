@@ -71,6 +71,27 @@ input,select,textarea{font-size:16px}
 
 <style>
 /* dashboard */
+.dfil{display:flex;flex-direction:column;gap:4px;max-height:640px;overflow-y:auto}
+.dfo{display:flex;align-items:center;gap:10px;border:0;background:transparent;border-radius:14px;padding:6px 8px;text-align:left;cursor:pointer;font-size:13px;font-weight:600;min-height:44px;color:var(--ink)}
+.dfo span{flex:1;line-height:1.2}.dfo small{color:var(--mute);font-weight:700}
+.dfo:hover{background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.dfo[aria-pressed=true]{background:var(--p);color:var(--onp)}.dfo[aria-pressed=true] small{color:inherit;opacity:.8}
+.dcr{width:30px;height:30px;object-fit:contain;background:#fff;border-radius:8px;padding:1px;flex:none;box-shadow:0 0 0 1px rgba(0,0,0,.08)}
+.dsw{width:30px;height:30px;border-radius:50%;flex:none}
+.dhero{border-radius:30px;padding:30px 34px;display:flex;justify-content:space-between;gap:24px;position:relative;overflow:hidden}
+.dhero::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(135deg,rgba(255,255,255,.035) 0 2px,transparent 2px 6px)}
+.agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.acard{border:0;padding:0;border-radius:24px;overflow:hidden;display:flex;flex-direction:column;text-align:left;cursor:pointer;background:#fff;box-shadow:0 0 0 1px var(--line)}
+.aimg{position:relative;display:block;height:250px;background:#fff;overflow:hidden}
+.aph{position:absolute;left:0;right:0;bottom:0;width:100%;height:86%;object-fit:cover;object-position:center top}
+.acrests{position:absolute;left:0;right:0;top:8px;display:flex;justify-content:center;gap:6px;z-index:2}
+.acrests img{width:34px;height:34px;object-fit:contain;background:#fff;border-radius:10px;padding:2px;box-shadow:0 4px 10px -4px rgba(0,0,0,.3)}
+.ainfo{display:flex;flex-direction:column;gap:2px;padding:12px 14px 14px;flex:1}
+.aname{font-size:16px;font-weight:900;line-height:1.15}
+.ajob{font-size:13px;font-weight:600;opacity:.92}.ameta{font-size:12px;opacity:.75}
+.aschools{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+.ach{font-size:11px;font-weight:800;border-radius:999px;padding:3px 9px}
+
 .pre{position:fixed;inset:0;z-index:90;background:#0b0b0d;display:grid;place-items:center;overflow:hidden;transition:opacity .65s ease,transform .65s ease}
 .pre.out{opacity:0;transform:scale(1.04);pointer-events:none}
 .prev{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}

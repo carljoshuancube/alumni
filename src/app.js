@@ -278,6 +278,9 @@ function AlumniBody({s,onJoined}){
     openSheet({kind:'wa',title:s.name+' · Roll Call',text,url:`https://wa.me/${ADMIN_WA}?text=${encodeURIComponent(text)}`})};
   const biz=list.filter(x=>x.biz);
   return html`
+  ${(()=>{const mine=AL.filter(a=>a.s.includes(s.n));return html`<button class="w-full text-left rounded-2xl p-3 mb-5 flex items-center gap-3" style=${{background:'color-mix(in srgb,var(--ink) 10%,transparent)'}} onClick=${()=>{location.hash='alumni--'+s.id}}>
+    <span class="flex">${mine.slice(0,4).map((a,i)=>html`<img key=${a.id} src=${a.img} alt="" class="w-10 h-10 rounded-full object-cover bg-white" style=${{marginLeft:i?'-10px':0,boxShadow:'0 0 0 2px var(--p)'}}/>`)}</span>
+    <span class="flex-1"><b class="block">Alumni directory</b><small style=${{color:'var(--mute)'}}>${mine.length} sample profiles from ${s.short}</small></span><${Ic} n="arrow" size=${16} sw=${2.4}/></button>`})()}
   <p class="m-0 nar mb-2" style=${{color:'var(--mute)'}}>Luminaries · ${s.alum}</p>
   <ul class="m-0 p-0 list-none grid gap-2 mb-6">${s.lum.map(x=>{const [n,r]=x.split(', ');if(/^Add /.test(x))return html`<li key=${x} class="rounded-xl p-3 text-[15px]" style=${{border:'1px dashed var(--line)',color:'var(--mute)'}}>${x}. Know one? Tell us through the Roll Call below.</li>`;return html`<li key=${x} class="flex items-center gap-3 rounded-xl p-3" style=${{border:'1px solid var(--line)'}}>
      <span class="w-10 h-10 rounded-full grid place-items-center font-black flex-none" style=${{background:'var(--p)',color:'var(--onp)'}}>${n.split(' ').map(w=>w[0]).slice(0,2).join('')}</span>
@@ -373,12 +376,13 @@ const ICONS={
 const Ic=({n,size=22,sw=1.8})=>html`<svg width=${size} height=${size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=${sw} stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d=${ICONS[n]}/></svg>`;
 const TABS=[['overview','Overview'],['history','History'],['uniforms','Uniforms'],['sports','Sports'],['alumni','Alumni'],['news','News'],['visit','Visit']];
 
-function Rail({tab,setTab,s,go,openPortraits,onSchools,drawer}){
+function Rail({tab,setTab,s,go,openPortraits,onSchools,drawer,dir}){
   return html`<aside class="rail">
     <button class="logo" onClick=${()=>go(null)} aria-label="All schools" title="All schools"><${Crest} size=${34} s=${s}/></button>
     <nav class="railnav" aria-label="School sections">
       ${s?TABS.map(([k,l])=>html`<button key=${k} class="ri" aria-current=${tab===k?'page':null} onClick=${()=>setTab(k)} title=${l} aria-label=${l}><${Ic} n=${k}/><span class="rl">${l}</span></button>`)
-        :html`<button class="ri" aria-current="page" title="All schools" aria-label="All schools"><${Ic} n="grid"/><span class="rl">Schools</span></button>`}
+        :html`<button class="ri" aria-current=${dir?null:'page'} onClick=${()=>go(null)} title="All schools" aria-label="All schools"><${Ic} n="grid"/><span class="rl">Schools</span></button>`}
+      <button class="ri" aria-current=${dir?'page':null} onClick=${()=>go('alumni')} title="Alumni directory" aria-label="Alumni directory"><${Ic} n="alumni"/><span class="rl">Directory</span></button>
       <span class="rsep"></span>
       ${onSchools&&html`<button class="ri" aria-pressed=${drawer} onClick=${onSchools} title="Schools list" aria-label="Schools list"><${Ic} n="list"/><span class="rl">Schools</span></button>`}
       ${s&&html`<button class="ri" onClick=${()=>go(null)} title="All schools" aria-label="All schools"><${Ic} n="grid"/><span class="rl">All</span></button>`}
@@ -733,6 +737,66 @@ function Sheet({d,onClose}){
 
 
 
+
+/* ---------- alumni directory (sample profiles) ---------- */
+const AL=[{"id":"m12","name":"Brighton Mutasa","g":"m","img":"img/al/m12.jpg","s":[17,20],"y":1997,"job":"Pilot","city":"Gweru"},{"id":"w03","name":"Thandiwe Chitepo","g":"w","img":"img/al/w03.jpg","s":[6,20],"y":2008,"job":"Fashion designer","city":"Manchester"},{"id":"m09","name":"Tatenda Ndlovu","g":"m","img":"img/al/m09.jpg","s":[1,18],"y":1979,"job":"Real estate developer","city":"Mutare"},{"id":"w14","name":"Rutendo Mahlangu","g":"w","img":"img/al/w14.jpg","s":[6,19],"y":1981,"job":"Telecoms executive","city":"Bulawayo"},{"id":"w05","name":"Thandiwe Matongo","g":"w","img":"img/al/w05.jpg","s":[18,11],"y":1989,"job":"Journalist","city":"Mutare"},{"id":"m13","name":"Nkosana Banda","g":"m","img":"img/al/m13.jpg","s":[14],"y":1987,"job":"Pilot","city":"Bulawayo"},{"id":"w04","name":"Tsitsi Nyathi","g":"w","img":"img/al/w04.jpg","s":[11],"y":1982,"job":"Civil engineer","city":"Dubai"},{"id":"w01","name":"Rutendo Matongo","g":"w","img":"img/al/w01.jpg","s":[15,6],"y":2008,"job":"Commercial farmer","city":"Masvingo"},{"id":"w18","name":"Danai Mahlangu","g":"w","img":"img/al/w18.jpg","s":[9],"y":2006,"job":"Software developer","city":"Mutare"},{"id":"m19","name":"Tapiwa Tshuma","g":"m","img":"img/al/m19.jpg","s":[7,9],"y":1997,"job":"Chef and restaurateur","city":"Gweru"},{"id":"m01","name":"Farai Mangwende","g":"m","img":"img/al/m01.jpg","s":[12],"y":2012,"job":"Commercial farmer","city":"Bulawayo"},{"id":"m10","name":"Tatenda Mahlangu","g":"m","img":"img/al/m10.jpg","s":[5],"y":1984,"job":"Investment banker","city":"Toronto"},{"id":"w17","name":"Shamiso Khumalo","g":"w","img":"img/al/w17.jpg","s":[15],"y":1996,"job":"Veterinarian","city":"Victoria Falls"},{"id":"w12","name":"Chiedza Chinamasa","g":"w","img":"img/al/w12.jpg","s":[4,3],"y":1997,"job":"Pharmacist","city":"Masvingo"},{"id":"m07","name":"Tatenda Mpofu","g":"m","img":"img/al/m07.jpg","s":[17],"y":1997,"job":"Civil engineer","city":"Johannesburg"},{"id":"w06","name":"Rumbidzai Nyamayaro","g":"w","img":"img/al/w06.jpg","s":[3],"y":2005,"job":"Social entrepreneur","city":"Harare"},{"id":"w15","name":"Shamiso Chinamasa","g":"w","img":"img/al/w15.jpg","s":[3],"y":2011,"job":"Pharmacist","city":"London"},{"id":"m17","name":"Simbarashe Nyathi","g":"m","img":"img/al/m17.jpg","s":[8],"y":2006,"job":"Insurance broker","city":"Melbourne"},{"id":"m03","name":"Themba Chikore","g":"m","img":"img/al/m03.jpg","s":[7],"y":1978,"job":"Pilot","city":"Toronto"},{"id":"m02","name":"Blessing Mangwende","g":"m","img":"img/al/m02.jpg","s":[2],"y":2016,"job":"Fashion designer","city":"Harare"},{"id":"m20","name":"Tafadzwa Chitepo","g":"m","img":"img/al/m20.jpg","s":[1],"y":1984,"job":"Tourism operator","city":"Johannesburg"},{"id":"w11","name":"Tsitsi Chinamasa","g":"w","img":"img/al/w11.jpg","s":[4],"y":2003,"job":"Chef and restaurateur","city":"Dubai"},{"id":"w08","name":"Tendai Musonza","g":"w","img":"img/al/w08.jpg","s":[10],"y":1989,"job":"Journalist","city":"Toronto"},{"id":"w19","name":"Memory Moyo","g":"w","img":"img/al/w19.jpg","s":[3,6],"y":1991,"job":"Marketing director","city":"London"},{"id":"w07","name":"Rudo Matongo","g":"w","img":"img/al/w07.jpg","s":[13,9],"y":1995,"job":"Civil engineer","city":"London"},{"id":"m05","name":"Brighton Chitepo","g":"m","img":"img/al/m05.jpg","s":[9,1],"y":1987,"job":"Software developer","city":"Victoria Falls"},{"id":"w09","name":"Memory Banda","g":"w","img":"img/al/w09.jpg","s":[6],"y":1991,"job":"Mining engineer","city":"Mutare"},{"id":"w16","name":"Nokuthula Gumbo","g":"w","img":"img/al/w16.jpg","s":[4],"y":2016,"job":"University lecturer","city":"Dubai"},{"id":"m15","name":"Rufaro Makoni","g":"m","img":"img/al/m15.jpg","s":[12,10],"y":1982,"job":"Fashion designer","city":"Victoria Falls"},{"id":"w02","name":"Ruvimbo Mangwende","g":"w","img":"img/al/w02.jpg","s":[15],"y":2016,"job":"Paediatrician","city":"Cape Town"},{"id":"m04","name":"Tendai Mangwende","g":"m","img":"img/al/m04.jpg","s":[16],"y":2012,"job":"Investment banker","city":"Mutare"},{"id":"m11","name":"Tinashe Zvobgo","g":"m","img":"img/al/m11.jpg","s":[2],"y":1990,"job":"Veterinarian","city":"Toronto"},{"id":"m06","name":"Tonderai Gwatidzo","g":"m","img":"img/al/m06.jpg","s":[8],"y":2014,"job":"Paediatrician","city":"London"},{"id":"w10","name":"Kudzai Mazarura","g":"w","img":"img/al/w10.jpg","s":[19],"y":1995,"job":"Journalist","city":"Dubai"},{"id":"w20","name":"Tsitsi Chiweshe","g":"w","img":"img/al/w20.jpg","s":[13],"y":2012,"job":"Tourism operator","city":"Dallas"},{"id":"w13","name":"Rudo Chikore","g":"w","img":"img/al/w13.jpg","s":[13],"y":2008,"job":"Veterinarian","city":"Victoria Falls"},{"id":"m08","name":"Munyaradzi Hove","g":"m","img":"img/al/m08.jpg","s":[10],"y":2014,"job":"Telecoms executive","city":"Cape Town"},{"id":"m16","name":"Sibusiso Mapfumo","g":"m","img":"img/al/m16.jpg","s":[5],"y":2006,"job":"Chartered accountant","city":"Mutare"},{"id":"m18","name":"Tafadzwa Dube","g":"m","img":"img/al/m18.jpg","s":[16],"y":2014,"job":"Veterinarian","city":"Johannesburg"},{"id":"m14","name":"Tinashe Shumba","g":"m","img":"img/al/m14.jpg","s":[14],"y":1985,"job":"Secondary school teacher","city":"Johannesburg"}];
+const SN=n=>S[n-1];
+function AlumCard({a,focus,onOpen}){
+  const sch=a.s.map(SN);const main=focus&&a.s.includes(focus.n)?focus:sch[0];
+  return html`<button class="acard card-s" onClick=${()=>onOpen(a)} style=${{'--cp':main.p,'--cs':main.s}} aria-label=${a.name+', '+sch.map(x=>x.name).join(' and ')}>
+    <span class="aimg">
+      <span class="acrests">${sch.map(x=>html`<img key=${x.n} src=${`img/c${pad(x.n)}.jpg`} alt="" title=${x.name} class="fig"/>`)}</span>
+      <img src=${a.img} alt="" class="fig aph" loading="lazy"/>
+    </span>
+    <span class="ainfo" style=${{background:main.p,color:on(main.p)}}>
+      <b class="aname">${a.name}</b>
+      <span class="ajob">${a.job}</span>
+      <span class="ameta">Class of ${a.y} · ${a.city}</span>
+      <span class="aschools">${sch.map(x=>html`<span key=${x.n} class="ach" style=${{background:x===main?'rgba(255,255,255,.16)':x.p,color:x===main?'inherit':on(x.p),boxShadow:x===main?'inset 0 0 0 1px rgba(255,255,255,.35)':'none'}}>${x.short}</span>`)}</span>
+    </span>
+  </button>`;
+}
+function Directory({go,openPortraits,initial}){
+  const [f,setF]=useState(initial||'all');const [q,setQ]=useState('');const [sel,setSel]=useState(null);
+  const focus=f==='all'?null:S.find(x=>x.id===f);
+  useEffect(()=>{const r=document.documentElement.style;const c=focus||{p:'#1f2a44',s:'#b4232a',a:'#d4a72c'};r.setProperty('--p',c.p);r.setProperty('--s',c.s);r.setProperty('--a',c.a);r.setProperty('--onp',on(c.p));r.setProperty('--ons',on(c.s));r.setProperty('--ona',on(c.a))},[f]);
+  const list=AL.filter(a=>(!focus||a.s.includes(focus.n))&&(a.name+' '+a.job+' '+a.city+' '+a.s.map(n=>SN(n).name).join(' ')).toLowerCase().includes(q.toLowerCase()));
+  const close=useCallback(()=>setSel(null),[]);
+  return html`<div class="frame nolc enter" style=${{paddingLeft:'16px',gridTemplateColumns:'260px minmax(0,1fr) 84px'}}>
+    <div class="lcol">
+      <${SearchBox} q=${q} setQ=${setQ}/>
+      <section class="cardw p-4">
+        <h2 class="ch"><span class="bars"><i></i><i></i><i></i></span>Filter by school</h2>
+        <div class="dfil mt-3">
+          <button class="dfo" aria-pressed=${f==='all'} onClick=${()=>setF('all')}><span class="dsw" style=${{background:'conic-gradient(#6B1A2A,#C8102E,#1D3F9A,#0B7A4B,#D49A1E,#6B1A2A)'}}></span><span>All schools</span><small>${AL.length}</small></button>
+          ${S.map(x=>html`<button key=${x.id} class="dfo" aria-pressed=${f===x.id} onClick=${()=>setF(x.id)}><img src=${`img/c${pad(x.n)}.jpg`} alt="" class="dcr"/><span>${x.name}</span><small>${AL.filter(a=>a.s.includes(x.n)).length}</small></button>`)}
+        </div>
+      </section>
+    </div>
+    <div class="ccol">
+      <section class="dhero" style=${{background:focus?focus.p:'#151517',color:focus?on(focus.p):'#fff'}}>
+        <div><p class="kick">Schools of Zimbabwe · Roll Call</p>
+          <h1 class="m-0 font-black uppercase leading-[1] tracking-tight text-[46px]">${focus?focus.name:'Alumni directory'}</h1>
+          <p class="mt-3 mb-0 opacity-80 max-w-[56ch]">${focus?`${list.length} old pupils of ${focus.name}${q?' matching “'+q+'”':''}. Some also attended another school, shown by a second crest.`:`${list.length} old pupils across 20 schools. Alumni who went to more than one school carry each crest above their portrait.`}</p></div>
+        ${focus&&html`<div class="flex items-center gap-3 self-end"><img src=${`img/c${pad(focus.n)}.jpg`} alt="" class="w-20 h-20 rounded-2xl bg-white p-1 object-contain"/><button class="btn btn-acc" onClick=${()=>go(focus.id)}>Open fact file <${Ic} n="arrow" size=${16} sw=${2.4}/></button></div>`}
+      </section>
+      <p class="m-0 px-1 text-[13px]" style=${{color:'var(--mute)'}}>Sample profiles: names, careers and class years are randomly generated for demonstration.</p>
+      <div class="agrid">${list.map(a=>html`<${AlumCard} key=${a.id} a=${a} focus=${focus} onOpen=${setSel}/>`)}</div>
+      ${!list.length&&html`<p class="text-center py-12" style=${{color:'var(--mute)'}}>No alumni match. <button class="underline" onClick=${()=>{setQ('');setF('all')}}>Show everyone</button></p>`}
+    </div>
+    <${Rail} s=${null} go=${go} openPortraits=${openPortraits} dir=${true}/>
+    ${sel&&html`<${Modal} title=${sel.name} kicker=${'Class of '+sel.y} onClose=${close}>
+      <div class="grid grid-cols-[150px_1fr] gap-5 items-start">
+        <img src=${sel.img} alt=${sel.name} class="fig w-full rounded-2xl bg-white"/>
+        <div><p class="m-0 font-bold text-[18px]">${sel.job}</p><p class="m-0" style=${{color:'var(--mute)'}}>Lives in ${sel.city}</p>
+          <p class="m-0 mt-4 mb-2 nar" style=${{color:'var(--mute)'}}>${sel.s.length>1?'Schools attended':'School'}</p>
+          <div class="grid gap-2">${sel.s.map(n=>{const x=SN(n);return html`<button key=${n} class="flex items-center gap-3 rounded-xl p-2 text-left" style=${{background:x.p,color:on(x.p)}} onClick=${()=>{close();go(x.id)}}><img src=${`img/c${pad(n)}.jpg`} alt="" class="w-10 h-10 rounded-lg bg-white p-0.5 object-contain"/><span class="flex-1"><b class="block">${x.name}</b><small class="opacity-80">${x.city} · open fact file</small></span><${Ic} n="arrow" size=${16} sw=${2.4}/></button>`})}</div></div>
+      </div>
+      <p class="text-[13px] mt-4 mb-0" style=${{color:'var(--mute)'}}>Sample profile for demonstration.</p>
+    <//>`}
+  </div>`;
+}
+
 /* ---------- intro video preloader ---------- */
 function Preloader({onEnter}){
   const [done,setDone]=useState(0);const total=S.length*2;const [ready,setReady]=useState(false);const [muted,setMuted]=useState(true);const [out,setOut]=useState(false);
@@ -800,11 +864,13 @@ function Splash({go,browse,portraits}){
 /* ---------- app ---------- */
 function App(){
   const read=()=>{const h=decodeURIComponent(location.hash.slice(1));return S.find(s=>s.id===h)||null};
-  const [cur,setCur]=useState(read);const [splash,setSplash]=useState(()=>!read());const [entered,setEntered]=useState(false);const [pOpen,setPOpen]=useState(false);const [tab,setTab]=useState('overview');const wideNow=useMedia('(min-width:1024px)');const [sheet,setSheet]=useState(null);
+  const readDir=()=>{const h=decodeURIComponent(location.hash.slice(1));return h==='alumni'?'all':h.startsWith('alumni--')?h.slice(8):null};
+  const [dirF,setDirF]=useState(readDir);
+  const [cur,setCur]=useState(read);const [splash,setSplash]=useState(()=>!read()&&!readDir());const [entered,setEntered]=useState(false);const [pOpen,setPOpen]=useState(false);const [tab,setTab]=useState('overview');const wideNow=useMedia('(min-width:1024px)');const [sheet,setSheet]=useState(null);
   useEffect(()=>{const h=e=>setSheet(e.detail);addEventListener('soz-sheet',h);return()=>removeEventListener('soz-sheet',h)},[]);
   const {map,addFiles,reset}=usePortraits();
-  useEffect(()=>{const h=()=>{setCur(read());window.scrollTo({top:0})};window.addEventListener('hashchange',h);return()=>window.removeEventListener('hashchange',h)},[]);
-  const go=id=>{setSplash(false);if(id)location.hash=id;else{history.replaceState(null,'',location.pathname+location.search);setCur(null);window.scrollTo({top:0})}};
+  useEffect(()=>{const h=()=>{setCur(read());setDirF(readDir());window.scrollTo({top:0})};window.addEventListener('hashchange',h);return()=>window.removeEventListener('hashchange',h)},[]);
+  const go=id=>{setSplash(false);if(id)location.hash=id;else{history.replaceState(null,'',location.pathname+location.search);setCur(null);setDirF(null);window.scrollTo({top:0})}};
   useEffect(()=>{const r=document.documentElement.style;const s=cur||{p:'#1f2a44',s:'#b4232a',a:'#d4a72c'};
     r.setProperty('--p',s.p);r.setProperty('--s',s.s);r.setProperty('--a',s.a);r.setProperty('--onp',on(s.p));r.setProperty('--ons',on(s.s));r.setProperty('--ona',on(s.a));
     r.setProperty('--pt',lum(s.p)>.3?(lum(s.s)<.1?s.s:'#151517'):s.p);
@@ -813,7 +879,7 @@ function App(){
   const openP=useCallback(()=>setPOpen(true),[]);
   if(!IN_DESK&&!wideNow)return html`<${React.Fragment}><${DesktopView}/>${sheet&&html`<${Sheet} d=${sheet} onClose=${()=>setSheet(null)}/>`}<//>`;
   return html`<${React.Fragment}>
-    ${!cur&&splash?html`<${React.Fragment}><${Splash} go=${go} browse=${()=>setSplash(false)} portraits=${map}/>${!entered&&html`<${Preloader} onEnter=${()=>setEntered(true)}/>`}<//>`:cur?html`<${School} key=${cur.id} s=${cur} go=${go} portraits=${map} openPortraits=${openP} tab=${tab} setTab=${setTab}/>`:html`<${Intro} go=${go} portraits=${map} openPortraits=${openP}/>`}
+    ${!cur&&!dirF&&splash?html`<${React.Fragment}><${Splash} go=${go} browse=${()=>setSplash(false)} portraits=${map}/>${!entered&&html`<${Preloader} onEnter=${()=>setEntered(true)}/>`}<//>`:dirF?html`<${Directory} key=${dirF} initial=${dirF} go=${go} openPortraits=${openP}/>`:cur?html`<${School} key=${cur.id} s=${cur} go=${go} portraits=${map} openPortraits=${openP} tab=${tab} setTab=${setTab}/>`:html`<${Intro} go=${go} portraits=${map} openPortraits=${openP}/>`}
     ${sheet&&html`<${Sheet} d=${sheet} onClose=${()=>setSheet(null)}/>`}
     ${pOpen&&html`<${Modal} title="Uniform portraits" kicker="Schools of Zimbabwe" onClose=${closeP}><${PortraitBody} count=${Object.keys(map).length} addFiles=${addFiles} reset=${reset}/><//>`}
   <//>`;
