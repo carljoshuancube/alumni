@@ -756,10 +756,43 @@ function AlumCard({a,focus,onOpen}){
     </span>
   </button>`;
 }
+
+function AlumProfile({a,focus,list,setSel,go}){
+  const sch=a.s.map(SN);const main=focus&&a.s.includes(focus.n)?focus:sch[0];
+  const i=list.findIndex(x=>x.id===a.id);const nx=list[(i+1)%list.length]||a;
+  const panelVars={background:'var(--p)',color:'var(--onp)','--ink':'var(--onp)','--mute':'color-mix(in srgb,var(--onp) 72%,transparent)','--line':'color-mix(in srgb,var(--onp) 24%,transparent)','--bg':'color-mix(in srgb,var(--onp) 9%,transparent)','--card':'transparent','--pt':'var(--a)'};
+  const panelInner=html`<div class="pscroll"><div class="ov" key=${a.id}>
+    <button class="btn btn-ghost self-start mb-auto inline-flex items-center gap-2 whitespace-nowrap" onClick=${()=>setSel(null)}><${Ic} n="back" size=${16} sw=${2.4}/> All alumni</button>
+    <p class="kick mt-6">${main.name} · Class of ${a.y}</p>
+    <h1 class="ovt">${a.name}</h1>
+    <p class="m-0 font-bold text-[18px]">${a.job}<span class="opacity-75 font-normal"> · lives in ${a.city}</span></p>
+    <p class="mt-3 mb-0 opacity-85 max-w-[46ch]">${sch.length>1?`Attended ${sch[0].name} and ${sch[1].name}.`:`An old pupil of ${main.name}, ${main.city}.`} Listed in the ${main.alum} Roll Call.</p>
+    <div class="flex flex-wrap gap-2 mt-5">
+      <button class="btn btn-acc" onClick=${()=>go(main.id)}>${main.short} fact file <${Ic} n="arrow" size=${16} sw=${2.4}/></button>
+      ${sch.length>1&&html`<button class="btn btn-ghost" onClick=${()=>go(sch.find(x=>x!==main).id)}>${sch.find(x=>x!==main).short} fact file</button>`}
+    </div></div></div>`;
+  const stageInner=html`<div class="pcrests">${[main,...sch.filter(x=>x!==main)].map(x=>html`<img key=${x.n} src=${`img/c${pad(x.n)}.jpg`} alt=${x.name+' crest'} title=${x.name} class="fig"/>`)}</div>
+    <div class="pphoto"><img key=${a.id} src=${a.img} alt=${a.name} class="fig figin"/></div>
+    <div class="spill">
+      <span><${Ic} n="star" size=${16}/><b>${a.y}</b><small>class</small></span>
+      <span><${Ic} n="visit" size=${16}/><b>${a.city}</b><small>lives in</small></span>
+      <span><${Ic} n="bookmark" size=${16}/><b>${sch.length}</b><small>${sch.length>1?'schools':'school'}</small></span>
+    </div>`;
+  const explore=html`<section class="explore h-full">
+    <h2 class="ch" style=${{color:'inherit'}}>${sch.length>1?'Schools attended':'School'}</h2>
+    <div class="grid gap-2 mt-3">${sch.map(x=>html`<button key=${x.n} class="flex items-center gap-3 rounded-2xl p-2 text-left" style=${{background:'rgba(255,255,255,.12)',color:'inherit'}} onClick=${()=>go(x.id)}>
+      <img src=${`img/c${pad(x.n)}.jpg`} alt="" class="w-11 h-11 rounded-xl bg-white p-0.5 object-contain"/>
+      <span class="flex-1 leading-tight"><b class="block text-[15px]">${x.name}</b><small class="opacity-80">${x.city} · ${x.est?'Est. '+x.est:x.estNote}</small></span><${Ic} n="arrow" size=${16} sw=${2.4}/></button>`)}</div>
+  </section>`;
+  return html`<${FactShape} s=${main} panelVars=${panelVars} panelInner=${panelInner} stageInner=${stageInner} explore=${explore} next=${{id:nx.id,name:nx.name}} go=${id=>setSel(list.find(x=>x.id===id))}
+     share=${html`<span class="text-[12px] font-bold px-3 py-2 rounded-full" style=${{background:'color-mix(in srgb,var(--onp) 16%,transparent)',color:'var(--onp)'}}>${i+1} of ${list.length}</span>`}/>
+   <p class="m-0 -mt-2 px-2 text-[12px]" style=${{color:'var(--mute)'}}>Sample profile for demonstration. The arrow moves to the next person in this list.</p>`;
+}
+
 function Directory({go,openPortraits,initial}){
   const [f,setF]=useState(initial||'all');const [q,setQ]=useState('');const [sel,setSel]=useState(null);
   const focus=f==='all'?null:S.find(x=>x.id===f);
-  useEffect(()=>{const r=document.documentElement.style;const c=focus||{p:'#1f2a44',s:'#b4232a',a:'#d4a72c'};r.setProperty('--p',c.p);r.setProperty('--s',c.s);r.setProperty('--a',c.a);r.setProperty('--onp',on(c.p));r.setProperty('--ons',on(c.s));r.setProperty('--ona',on(c.a))},[f]);
+  useEffect(()=>{const r=document.documentElement.style;const c=(sel&&(focus&&sel.s.includes(focus.n)?focus:SN(sel.s[0])))||focus||{p:'#1f2a44',s:'#b4232a',a:'#d4a72c'};r.setProperty('--p',c.p);r.setProperty('--s',c.s);r.setProperty('--a',c.a);r.setProperty('--onp',on(c.p));r.setProperty('--ons',on(c.s));r.setProperty('--ona',on(c.a));r.setProperty('--pt',lum(c.p)>.3?'#151517':c.p);window.scrollTo({top:0})},[f,sel]);
   const list=AL.filter(a=>(!focus||a.s.includes(focus.n))&&(a.name+' '+a.job+' '+a.city+' '+a.s.map(n=>SN(n).name).join(' ')).toLowerCase().includes(q.toLowerCase()));
   const close=useCallback(()=>setSel(null),[]);
   return html`<div class="frame nolc enter" style=${{paddingLeft:'16px',gridTemplateColumns:'260px minmax(0,1fr) 84px'}}>
@@ -774,6 +807,7 @@ function Directory({go,openPortraits,initial}){
       </section>
     </div>
     <div class="ccol">
+      ${sel?html`<${AlumProfile} key=${sel.id} a=${sel} focus=${focus} list=${list.length?list:AL} setSel=${setSel} go=${go}/>`:html`<${React.Fragment}>
       <section class="dhero" style=${{background:focus?focus.p:'#151517',color:focus?on(focus.p):'#fff'}}>
         <div><p class="kick">Schools of Zimbabwe · Roll Call</p>
           <h1 class="m-0 font-black uppercase leading-[1] tracking-tight text-[46px]">${focus?focus.name:'Alumni directory'}</h1>
@@ -783,17 +817,9 @@ function Directory({go,openPortraits,initial}){
       <p class="m-0 px-1 text-[13px]" style=${{color:'var(--mute)'}}>Sample profiles: names, careers and class years are randomly generated for demonstration.</p>
       <div class="agrid">${list.map(a=>html`<${AlumCard} key=${a.id} a=${a} focus=${focus} onOpen=${setSel}/>`)}</div>
       ${!list.length&&html`<p class="text-center py-12" style=${{color:'var(--mute)'}}>No alumni match. <button class="underline" onClick=${()=>{setQ('');setF('all')}}>Show everyone</button></p>`}
+      <//>`}
     </div>
     <${Rail} s=${null} go=${go} openPortraits=${openPortraits} dir=${true}/>
-    ${sel&&html`<${Modal} title=${sel.name} kicker=${'Class of '+sel.y} onClose=${close}>
-      <div class="grid grid-cols-[150px_1fr] gap-5 items-start">
-        <img src=${sel.img} alt=${sel.name} class="fig w-full rounded-2xl bg-white"/>
-        <div><p class="m-0 font-bold text-[18px]">${sel.job}</p><p class="m-0" style=${{color:'var(--mute)'}}>Lives in ${sel.city}</p>
-          <p class="m-0 mt-4 mb-2 nar" style=${{color:'var(--mute)'}}>${sel.s.length>1?'Schools attended':'School'}</p>
-          <div class="grid gap-2">${sel.s.map(n=>{const x=SN(n);return html`<button key=${n} class="flex items-center gap-3 rounded-xl p-2 text-left" style=${{background:x.p,color:on(x.p)}} onClick=${()=>{close();go(x.id)}}><img src=${`img/c${pad(n)}.jpg`} alt="" class="w-10 h-10 rounded-lg bg-white p-0.5 object-contain"/><span class="flex-1"><b class="block">${x.name}</b><small class="opacity-80">${x.city} · open fact file</small></span><${Ic} n="arrow" size=${16} sw=${2.4}/></button>`})}</div></div>
-      </div>
-      <p class="text-[13px] mt-4 mb-0" style=${{color:'var(--mute)'}}>Sample profile for demonstration.</p>
-    <//>`}
   </div>`;
 }
 
