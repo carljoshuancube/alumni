@@ -982,11 +982,14 @@ function Dashboard({go,initial}){
       <button class="flex items-center gap-3 text-left" onClick=${()=>go(null)} aria-label="Back to the website">
         <${Crest} size=${34} s=${s}/><span class="leading-tight"><b class="block">SOZ Insights</b><small class="dmute">Back to the website</small></span></button>
       <nav class="dnav" aria-label="Dashboard sections">${DTABS.map(([k,l,ic])=>html`<button key=${k} aria-current=${tab===k?'page':null} onClick=${()=>setTab(k)}><${Ic} n=${ic} size=${19}/>${l}</button>`)}</nav>
-      <div><p class="kh mb-2">School</p>
-        <div class="dcrests">${S.map(x=>html`<button key=${x.id} aria-pressed=${x.id===sid} onClick=${()=>setSid(x.id)} title=${x.name} aria-label=${x.name} style=${{'--cc':x.p}}><img src=${`img/c${pad(x.n)}.jpg`} alt=""/></button>`)}</div>
-        <p class="m-0 mt-3 font-black leading-tight" style=${{color:P}}>${s.name}</p><p class="m-0 text-[12px] dmute">${s.city} · ${s.prov}</p>
-        <div class="swatch mt-2"><span style=${{flex:3,background:s.p}}></span><span style=${{flex:2,background:s.s}}></span><span style=${{flex:1,background:s.a,boxShadow:'inset 0 0 0 1px rgba(0,0,0,.1)'}}></span></div></div>
-      <div class="mt-auto rounded-2xl p-3 text-[12px]" style=${{background:'#f6f6f5'}}><b class="block mb-1">Open demo</b><span class="dmute">Open to all alumni and parents. Every figure is randomly generated for demonstration.</span></div>
+      <div class="bigcrest" style=${{'--cc':s.p}}>
+        <img key=${s.id} src=${`img/c${pad(s.n)}.jpg`} alt=${s.name+' crest'}/>
+        <p class="m-0 mt-2 font-black text-[17px] leading-tight text-center" style=${{color:P}}>${s.name}</p>
+        <p class="m-0 text-[12px] dmute text-center">${s.city} · ${s.prov} · est. ${s.est}</p>
+        <div class="swatch mt-3 w-full"><span style=${{flex:3,background:s.p}}></span><span style=${{flex:2,background:s.s}}></span><span style=${{flex:1,background:s.a,boxShadow:'inset 0 0 0 1px rgba(0,0,0,.1)'}}></span></div>
+      </div>
+      <div><p class="kh mb-2">Switch school</p>
+        <div class="dcrests">${S.map(x=>html`<button key=${x.id} aria-pressed=${x.id===sid} onClick=${()=>setSid(x.id)} title=${x.name} aria-label=${x.name} style=${{'--cc':x.p}}><img src=${`img/c${pad(x.n)}.jpg`} alt=""/></button>`)}</div></div>
     </aside>
     <main class="dmain">
       <nav class="dtop" aria-label="Main app">
