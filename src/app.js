@@ -1133,6 +1133,7 @@ const MCATS=[
   ['trans','Transition and progression','m_arrow','Like years of updates: how smoothly a child moves from Form 1 to Upper 6 and beyond.'],
   ['reviews','Parent reviews and word of mouth','m_msgheart','Like user reviews: what other parents say.']]]];
 const METRICS=MCATS.flatMap(c=>c[2]);
+const CATC=['#0f5e5a','#2f3e8f','#7a2f6b','#9a5b00'];
 const CMP={};
 function cmpData(s,from){
   const key=s.id+'|'+from;if(CMP[key])return CMP[key];
@@ -1262,15 +1263,15 @@ function Compare({go,initial}){
             ${pick===i&&html`<${Picker} taken=${slots.filter(Boolean)} onPick=${id=>setSlot(i,id)} onClose=${()=>setPick(-1)}/>`}</div>`)}
       </div>
 
-      ${MCATS.map(([cat,sub,ms],ci)=>{const rows=ms.filter(([k])=>!diff||!rowInfo(k).same);return html`<section key=${cat} class="ccat">
-        <div class="ccath" style=${cols}><div><span class="cnum">${ci+1}</span><b>${cat}</b> <small class="dmute">· ${sub}</small></div></div>
+      ${MCATS.map(([cat,sub,ms],ci)=>{const rows=ms.filter(([k])=>!diff||!rowInfo(k).same);const cc=CATC[ci];return html`<section key=${cat} class="ccat" style=${{'--k':cc}}>
+        <div class="ccath" style=${cols}><div><span class="cnum">${ci+1}</span><b class="text-[17px]">${cat}</b> <small>· ${sub}</small><span class="ml-auto text-[12px] font-bold opacity-80">${rows.length} of ${ms.length} measures</span></div></div>
         ${rows.map(([k,label,icon,tip])=>{const ri=rowInfo(k);const starred=stars.includes(k);return html`<div key=${k} class=${'crow'+(starred?' cstar':'')} style=${cols}>
           <div class="cmet">
             <button class="cst" aria-pressed=${starred} disabled=${!starred&&stars.length>=3} onClick=${()=>toggleStar(k)} aria-label=${(starred?'Remove ':'Mark ')+label+' as a priority'} title=${starred?'Priority':'Mark as priority'}>${starred?'★':'☆'}</button>
             <span class="cic"><${Ic} n=${icon} size=${18}/></span>
             <span class="ctipw" tabindex="0"><span class="text-[13px] font-semibold leading-tight">${label}</span><span class="ctip" role="tooltip">${tip}</span></span>
           </div>
-          ${sch.map((s,i)=>s?html`<div key=${i} class="ccell" style=${ri.win!=null&&ri.sc[i]===ri.win?{background:tint(colC(s),9),boxShadow:`inset 0 0 0 1.5px ${tint(colC(s),45)}`}:null}>
+          ${sch.map((s,i)=>s?html`<div key=${i} class="ccell" style=${ri.win!=null&&ri.sc[i]===ri.win?{background:tint(colC(s),14),boxShadow:`inset 0 0 0 2px ${colC(s)}`}:{background:tint(colC(s),4)}}>
               ${ri.win!=null&&ri.sc[i]===ri.win&&html`<span class="cwin" style=${{background:colC(s),color:on(colC(s))}} aria-label="Best in this row"><${Ic} n="check" size=${11} sw=${3}/></span>`}
               <${Cell} m=${k} d=${data[i][k]} c=${colC(s)} mx=${mxCost}/></div>`:html`<div key=${i} class="ccell"></div>`)}
         </div>`})}
