@@ -989,6 +989,15 @@ function Dashboard({go,initial}){
       <div class="mt-auto rounded-2xl p-3 text-[12px]" style=${{background:'#f6f6f5'}}><b class="block mb-1">Open demo</b><span class="dmute">Open to all alumni and parents. Every figure is randomly generated for demonstration.</span></div>
     </aside>
     <main class="dmain">
+      <nav class="dtop" aria-label="Main app">
+        <button class="dback" onClick=${()=>go(null)}><${Ic} n="back" size=${18}/>Back to the app</button>
+        <div class="dlinks">
+          <button onClick=${()=>go(null)}><${Ic} n="grid" size=${17}/>All schools</button>
+          <button onClick=${()=>go(s.id)}><${Ic} n="overview" size=${17}/>${s.short} fact file</button>
+          <button onClick=${()=>go('alumni--'+s.id)}><${Ic} n="alumni" size=${17}/>Alumni directory</button>
+          <button aria-current="page"><${Ic} n="dash" size=${17}/>Insights</button>
+        </div>
+      </nav>
       <header class="flex items-end justify-between gap-4 flex-wrap">
         <div><p class="kh">${s.name} · Insights</p><h1 class="m-0 text-[34px] font-black tracking-tight leading-tight">${head[0]}</h1><p class="m-0 dmute">${head[1]}</p></div>
         ${(tab==='overview'||tab==='school')&&html`<div class="pchips" role="group" aria-label="Period">${[3,6,12].map(n=>html`<button key=${n} aria-pressed=${per===n} onClick=${()=>setPer(n)}>${n} months</button>`)}</div>`}
